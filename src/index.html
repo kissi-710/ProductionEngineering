@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生産工学計算問題ジェネレータ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 class="brand">生産工学計算問題ジェネレータ</h1>
+  <div class="seg" role="group" aria-label="出題の順番" data-setting="mode">
+    <button type="button" data-v="random">ランダム</button><button type="button" data-v="order">順番に1つずつ</button>
+  </div>
+  <button type="button" class="btn" id="tableBtn" aria-controls="drawer" aria-expanded="false">正規分布表</button>
+  <button type="button" class="btn icon" id="settingsBtn" aria-label="設定" title="設定" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><rect x="10.4" y="1.5" width="3.2" height="5" rx=".6" transform="rotate(0 12 12)"/><rect x="10.4" y="1.5" width="3.2" height="5" rx=".6" transform="rotate(45 12 12)"/><rect x="10.4" y="1.5" width="3.2" height="5" rx=".6" transform="rotate(90 12 12)"/><rect x="10.4" y="1.5" width="3.2" height="5" rx=".6" transform="rotate(135 12 12)"/><rect x="10.4" y="1.5" width="3.2" height="5" rx=".6" transform="rotate(180 12 12)"/><rect x="10.4" y="1.5" width="3.2" height="5" rx=".6" transform="rotate(225 12 12)"/><rect x="10.4" y="1.5" width="3.2" height="5" rx=".6" transform="rotate(270 12 12)"/><rect x="10.4" y="1.5" width="3.2" height="5" rx=".6" transform="rotate(315 12 12)"/><path fill-rule="evenodd" d="M12 4.8a7.2 7.2 0 1 0 0 14.4a7.2 7.2 0 0 0 0-14.4Zm0 4.4a2.8 2.8 0 1 1 0 5.6a2.8 2.8 0 0 1 0-5.6Z"/></svg></button>
+</header>
+
+<div class="layout">
+  <aside id="aside">
+    <button type="button" class="btn" id="rangeToggle" aria-expanded="false"></button>
+    <div id="rangeBody">
+      <div class="setting"><p>分散・標準偏差の割る数</p>
+        <div class="seg" data-setting="divisor"><button type="button" data-v="n1">n−1(品質管理)</button><button type="button" data-v="n">n(数学)</button></div>
+      </div>
+      <div class="bulk"><button type="button" class="btn" id="selAll">すべて選ぶ</button><button type="button" class="btn" id="selNone">すべて外す</button></div>
+      <div id="cats"></div>
+    </div>
+  </aside>
+
+  <main>
+    <p id="empty" hidden>出題範囲で、型を1つ以上チェックしてください。型の名前を押すと、その問題をすぐに解けます。</p>
+    <div id="work">
+      <article>
+        <div class="meta"><span id="catName"></span><span id="position"></span></div>
+        <h2 id="title"></h2>
+        <div class="question" id="question"></div>
+        <p class="note" id="note"></p>
+        <form id="form" autocomplete="off" novalidate>
+          <div class="fields" id="fields"></div>
+          <div class="actions">
+            <button type="submit" class="btn primary">答え合わせ</button>
+            <button type="button" class="btn" id="showAns" aria-expanded="false">答えを見る</button>
+            <button type="button" class="btn" id="showExp" aria-expanded="false">解説を読む</button>
+          </div>
+          <p id="result" aria-live="polite"></p>
+        </form>
+      </article>
+      <div class="nav">
+        <button type="button" class="btn" id="prev">前の型へ</button>
+        <button type="button" class="btn" id="again">同じ型で別の数値</button>
+        <button type="button" class="btn primary" id="next">次の問題</button>
+      </div>
+      <section class="panel" id="answers" hidden><h3>答え</h3><dl></dl></section>
+      <section class="panel" id="explain" hidden></section>
+    </div>
+  </main>
+</div>
+
+<section id="drawer" aria-label="正規分布表" hidden>
+  <div class="dhead">
+    <h3>標準正規分布表</h3>
+    <input id="zfind" inputmode="decimal" placeholder="z を検索" aria-label="z の値を検索">
+    <button type="button" class="btn" id="closeTable">閉じる</button>
+  </div>
+  <p class="dhelp">表の値は z 以上の面積 P(Z ≥ z)</p>
+  <div class="tablewrap"><table id="ztable"></table></div>
+</section>
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <div class="shead"><h2 id="settingsTitle">設定</h2><button type="button" class="btn" id="closeSettings">閉じる</button></div>
+  <fieldset><legend>テーマ</legend>
+    <label><input type="radio" name="theme" value="auto">端末に合わせる</label>
+    <label><input type="radio" name="theme" value="light">白</label>
+    <label><input type="radio" name="theme" value="dark">黒</label>
+    <label><input type="radio" name="theme" value="sepia">生成り</label>
+    <label><input type="radio" name="theme" value="board">黒板</label>
+  </fieldset>
+  <h3>クレジット</h3>
+  <dl class="credits">
+    <dt>企画</dt><dd>Claude Sonnet 5.5</dd>
+    <dt>監督</dt><dd>Claude Sonnet 5.5</dd>
+    <dt>プロデューサー</dt><dd>Claude Sonnet 5.5</dd>
+    <dt>問題作成</dt><dd>Claude Sonnet 5.5</dd>
+    <dt>解説</dt><dd>Claude Sonnet 5.5</dd>
+    <dt>プログラム</dt><dd>Claude Sonnet 5.5</dd>
+    <dt>デザイン</dt><dd>Claude Sonnet 5.5</dd>
+    <dt>数学監修</dt><dd>Claude Sonnet 5.5</dd>
+    <dt>正規分布表</dt><dd>Claude Sonnet 5.5</dd>
+    <dt>検算</dt><dd>Claude Sonnet 5.5</dd>
+    <dt>デバッグ</dt><dd>Claude Sonnet 5.5</dd>
+    <dt>品質管理</dt><dd>Claude Sonnet 5.5</dd>
+    <dt>広報</dt><dd>Claude Sonnet 5.5</dd>
+    <dt>お茶くみ</dt><dd>Claude Sonnet 5.5</dd>
+    <dt>スペシャルサンクス</dt><dd>Claude Sonnet 5.5</dd>
+  </dl>
+</dialog>
+<noscript><p style="padding:20px">このドリルは JavaScript を有効にすると使えます。</p></noscript>
+<script src="core.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
